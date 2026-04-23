@@ -1,0 +1,131 @@
+#mimapa{
+    height: 100%;
+    width: 100%;
+}
+
+#sidebar{
+    background-color: #f1f3f4;
+    color: #000000;
+}
+
+#sidebar .sidebar-header{
+    background: #a30d0f;
+    padding: 10px;
+}
+
+/* .flagSideBar{
+    position: absolute;
+    top: 5px;
+    z-index: 9999;
+} */
+
+.accordion-button{
+    padding: 8px;
+    font-size: 14px;
+}
+
+.mat-form-field{
+    width: 99%;
+}
+
+.mat-header-row {
+    min-height: 32px;
+}
+
+.mat-header-cell {
+    color: #fdfefe;
+    background: #a30d0f;
+    opacity: 0.9;
+}
+
+.mat-footer-row, mat-row {
+    min-height: 22px;
+}
+
+.mat-cell, .mat-footer-cell {
+    font-size: 11px;
+}
+
+.mat-cell, mat-footer-cell, mat-header-cell{
+    justify-content: center;
+}
+
+.mat-paginator-page-size-select {
+    margin: 0px 4px 0 4px;
+}
+
+/* .mat-paginator-outer-container {
+    display: flex;
+    background: #a30d0f;
+    opacity: 0.7;
+    color: #ffffff;
+    font-weight: bold;
+} */
+
+#sectionDatos{
+    position: absolute;
+    z-index: 9999;
+    bottom: 1px;
+    width: 79%;
+    margin: auto;
+    opacity: 0.9;
+    background: #ffffff;
+}
+.sectionDatosFilter{
+    font-size: 12px;
+}
+
+.sectionDatosTitle{
+    font-size: 14px;
+    margin-left: 10px;
+    padding-top: 15px;
+    font-weight: bold;
+}
+
+#sectionToolbar{
+    position: absolute;
+    z-index: 9999;
+    right: 2px;
+    top: 2px;
+    height: 35px;
+    border-radius: 5px;
+    background: #a30d0f;
+    padding: 2px;
+    width: 50%;
+    opacity: 0.75;
+}
+
+.toolSelected{
+    color: #ffffff;
+    font-size: 13px;
+}
+
+#sectionCoordenadas{
+    position: absolute;
+    z-index: 9999;
+    border-radius: 5px;
+    background: #ffffff;
+    opacity: 0.8;
+    color: black;
+    bottom: 30px;
+    font-size: 12px;
+    padding: 4px;
+    margin-left: 5px;
+}
+
+#sectionBuscarCoordenadas{
+    position: absolute;
+    z-index: 9999;
+    top: 40px;
+    right: 2px;
+}
+
+.itemLeyenda{
+    width: 16px; 
+    height: 16px; 
+    margin-left: 22px; 
+    border-radius: 7px; 
+    border: 1px solid #000;
+    font-size: 9px;
+}
+

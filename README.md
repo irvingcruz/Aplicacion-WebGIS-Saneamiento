@@ -1,5 +1,7 @@
 # Aplicación WEB GIS para saneamiento
 
+# EPS: Entidad Prestadora de Servicios de Saneamiento
+
 ## Overview
 Visor Web para mostrar los componentes de saneamiento (buzones, redes) de una EPS, asi como otros componenetes georeferenciados (manzanas, inspecciones, supervisiones), estos ultimos son registros que se realizan en tiempo real todos los días como parte del trabajo operativo de una EPS
 
@@ -10,18 +12,20 @@ Visor Web para mostrar los componentes de saneamiento (buzones, redes) de una EP
 - Maps: Leaflet
 
 ## Features
-- Interactive map visualization
-- Geospatial data rendering
-- REST API for data access
-- Real-time updates (if applies)
+- Visualización del catastro (manzanas) de la ciudad de la EPS
+- Visualización de redes de agua y alcantarillado
+- Busqueda de información de las diferentes capas (redes APCH, redes AS)
+- Registro de trabajo en tiempo real (inspecciones y supervisiones en campo)
+- Adjunta fotos georeferenciadas
+- Busqueda de coordenada manuales en el mapa
+- Enlace con google maps
+- Uso de API Rest para acceder a los datos
 
 ## Architecture
 Client → API → Database
 
 ## Live Demo
 https://
-
-
 
 ## Screenshots
 ### Mapa - Mza

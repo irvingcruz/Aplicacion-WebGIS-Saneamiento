@@ -1,0 +1,212 @@
+<div class="wrapper">
+    <!-- Sidebar  -->
+    <nav id="sidebar">
+        <div class="sidebar-header">
+            <img src="assets/img/logo-header.png" alt=""><br>
+            <div class="titleLogo">EMPRESA MUNICIPAL DE AGUA POTABLE Y ALCANTARILLADO DE BAGUA</div>
+        </div>
+
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home" type="button" role="tab" aria-controls="home" aria-selected="true">Capas</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile" type="button" role="tab" aria-controls="profile" aria-selected="false">Buscar</button>
+          </li>
+        </ul>
+        <div class="tab-content" id="myTabContent">
+          <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+              <div class="accordion" id="accordionPanelsStayOpenExample">
+                <div *ngFor="let item of categoryList">
+                  <div class="accordion-item">
+                    <h2 class="accordion-header" [id]="'panelsStayOpen-heading' + item.id">
+                      <button class="accordion-button" type="button" data-bs-toggle="collapse" [attr.data-bs-target]="'#panelsStayOpen-collapse' + item.id">
+                          {{item.descripcion}}
+                      </button>
+                    </h2>
+                    <div [id]="'panelsStayOpen-collapse' + item.id" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        <ng-container *ngIf="item.id == 1">
+                          <mat-checkbox [checked]="layerBase.flagChecked" (change)="checkedLayer($event.checked,layerBase)">Mapa Base</mat-checkbox>
+                        </ng-container>
+                        <ng-container *ngFor="let control of layerList">
+                          <div *ngIf="item.id === control.categoryID">
+                            <mat-checkbox [checked]="control.flagChecked" (change)="checkedLayer($event.checked,control)">{{control.nombre}}</mat-checkbox>
+                            <div *ngIf="control.leyenda.length > 0">
+                              <div *ngFor="let ley of control.leyenda" class="itemLeyenda" [style.background]="ley.color"><div style="margin-left: 18px; font-size: 12px;">{{ley.label}}</div></div>
+                            </div> 
+                          </div>
+                        </ng-container>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+          </div>
+          <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+            <form class="kt-form" [formGroup]="formGroupFilter" style="padding: 4px;">
+              <div class="row">
+                <div class="col">
+                  <mat-form-field class="mat-form-field-fluid">
+                    <mat-select placeholder="Capa" formControlName="layerID">
+                      <mat-option *ngFor="let item of layerFilter" [value]="item.codigo">{{item.descripcion}}</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+              </div>
+              <ng-container formArrayName="detalle">
+                <ng-container [formGroupName]="i" *ngFor="let item of getArrayControlsFilter(); let i = index">
+                  <ng-container *ngIf="item.value.tipoItemID == 1">
+                    <mat-form-field class="mat-form-field-fluid">
+                        <input matInput placeholder="{{item.value.itemNombre}}" formControlName="itemValor" maxlength="20" />
+                    </mat-form-field>
+                  </ng-container>
+                  <ng-container *ngIf="item.value.tipoItemID == 2">
+                    <mat-form-field class="mat-form-field-fluid">
+                      <input matInput placeholder="{{item.value.itemNombre}}" formControlName="itemValor" maxlength="20" digitOnlyNumber />
+                    </mat-form-field>
+                  </ng-container>
+                  <ng-container *ngIf="item.value.tipoItemID == 4">
+                    <mat-form-field class="mat-form-field-fluid">
+                      <mat-select placeholder="{{item.value.itemNombre}}" formControlName="itemValor">
+                        <mat-option *ngFor="let row of item.value.itemListaValores" [value]="row.codigo">{{row.descripcion}}</mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </ng-container>
+                </ng-container>
+              </ng-container>
+              <div class="row">
+                <div class="col">
+                  <button mat-raised-button type="button" class="btn btn-primary btn-sm" color="primary" (click)="buscarDatos()">BUSCAR</button>
+                </div>
+                <div class="col">
+                  <button *ngIf="listadoResult.length > 0" mat-raised-button type="button" class="btn btn-dark btn-sm" (click)="verDatos()">VER</button>
+                </div>
+              </div>
+
+            </form>
+
+          </div>
+        </div>
+    </nav>
+
+    <!-- Page Content  -->
+    <div id="content">
+        <div id="sectionToolbar">
+          <button type="button" id="sidebarCollapse" class="btn btn-info btn-sm"><i class="fas fa-bars"></i></button>&nbsp;
+          <button type="button" id="sidebarCollapse" class="btn btn-warning btn-sm" (click)="selectAccionTollbar(0)" title="Cancelar acción"><i class="fas fa-times"></i></button>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          <button type="button" id="sidebarCollapse" class="btn btn-light btn-sm" (click)="selectAccionTollbar(4)" title="Inicio"><i class="fas fa-home"></i></button>&nbsp;
+          <button type="button" id="sidebarCollapse" class="btn btn-light btn-sm" (click)="selectAccionTollbar(1)" title="Ver información">&nbsp;<i class="fas fa-info"></i>&nbsp;</button>&nbsp;
+          <button type="button" id="sidebarCollapse" class="btn btn-light btn-sm" (click)="selectAccionTollbar(2)" title="Ver fotos"><i class="fas fa-camera"></i></button>&nbsp;
+          <button type="button" id="sidebarCollapse" class="btn btn-light btn-sm" (click)="selectAccionTollbar(3)" title="Buscar coordenadas"><i class="fas fa-map-pin"></i></button>&nbsp;
+          <button type="button" id="sidebarCollapse" class="btn btn-light btn-sm" (click)="selectAccionTollbar(5)" title="Ver en Google Maps"><img src="assets/img/map.png" alt=""></button>&nbsp;
+          <button type="button" id="sidebarCollapse" class="btn btn-light btn-sm" (click)="selectAccionTollbar(6)" title="Registro trabajo en campo"><i class="fas fa-clipboard-check"></i></button>&nbsp;
+          
+          <span class="toolSelected">{{getTitleAccionSelected()}}</span>
+        </div>
+        <div id="sectionBuscarCoordenadas" class="card" *ngIf="accionSelected == 3">
+          <div class="card-header">
+            Buscar coordenadas
+          </div>
+          <div class="card-body">
+            <form class="kt-form" [formGroup]="formGroupFilterLatLng">
+              <div class="row">
+                <div class="col">
+                  <mat-form-field class="mat-form-field-fluid">
+                    <input matInput placeholder="Latitud" formControlName="lat" maxlength="20" />
+                    <mat-error><strong>Ingresar latitud</strong></mat-error>
+                  </mat-form-field>
+                </div>
+                <div class="col">
+                  <mat-form-field class="mat-form-field-fluid">
+                    <input matInput placeholder="Longitud" formControlName="lng" maxlength="20" />
+                    <mat-error><strong>Ingresar longitud</strong></mat-error>
+                  </mat-form-field>
+                </div>
+                <div class="col" style="padding-top: 14px;">
+                  <button [disabled]="formGroupFilterLatLng.invalid" type="button" id="sidebarCollapse" class="btn btn-primary btn-sm" (click)="buscarLatLng()" title="Buscar">BUSCAR</button>
+                </div>
+              </div>
+            </form>            
+          </div>
+        </div>
+        <div id="mimapa"></div>
+        <div id="sectionCoordenadas">
+          <span style="font-weight: bold;">Latitud:</span>{{getLatitud()}}<br>
+          <span style="font-weight: bold;">Longitud:</span>{{getLongitud()}}
+        </div>
+        <div id="sectionDatos" [hidden]="listadoResult.length == 0 || !flagShowData">
+          <div class="row sectionDatosFilter">
+            <div class="col sectionDatosTitle">
+              {{layerFilterActive()}}
+            </div>
+            <div class="col"></div>
+            <div class="col"></div>
+            <div class="col">
+              <mat-form-field class="mat-form-field-fluid">
+                <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Filtrado rápido" />
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="mat-table__wrapper">
+              <mat-table class="lmat-elevation-z8" matSort #sort1="matSort" [dataSource]="dataSource">
+                <ng-container *ngFor="let column of customColumns; let colIndex = index" matColumnDef="{{ column.name }}">
+                    <mat-header-cell *matHeaderCellDef [ngClass]="column.width">
+                      <ng-container *ngIf="column.label != '...'">{{ column.label }}</ng-container>
+                      <ng-container *ngIf="column.label == '...'">
+                        <button type="button" class="btn btn-dark btn-sm" (click)="exportarDatos()">Exportar</button>&nbsp;
+                        <button type="button" class="btn btn-danger btn-sm" (click)="closeDatos()">X</button>
+                      </ng-container>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element; let pos = index" [ngClass]="column.width">
+                      <ng-container *ngIf="column.name != 'actions';">
+                        <ng-container>{{element[column.name]}}</ng-container>
+                        <!-- <ng-template #colFlag>
+                          <span
+                            *ngIf="element[column.name]"
+                            class="kt-badge kt-badge--inline kt-badge--pill kt-badge--success kt-badge--wide"
+                            >SI</span
+                          >
+                          <span
+                            *ngIf="!element[column.name]"
+                            class="kt-badge kt-badge--inline kt-badge--pill kt-badge--danger kt-badge--wide"
+                            >NO</span
+                          >
+                        </ng-template> -->
+                      </ng-container>
+                      <!-- <ng-template #colActions>
+                        <button mat-icon-button color="primary" matTooltip="Editar registro" (click)="editarRegistro(element)">
+                          <mat-icon>create</mat-icon></button
+                        >&nbsp;
+                        <button
+                          mat-icon-button
+                          color="warn"
+                          matTooltip="Anular registro"
+                          type="button"
+                          (click)="eliminarRegistro(element)"
+                        >
+                          <mat-icon>delete</mat-icon>
+                        </button>
+                      </ng-template> -->
+                    </mat-cell>
+                </ng-container>
+                <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+              </mat-table>
+              <!-- Message for empty data  -->
+              <div class="mat-table__message" *ngIf="listadoResult.length == 0 && !loading">No se encontraron registros</div>
+              <div class="mat-table__message" *ngIf="listadoResult.length == 0 && loading">Obteniendo Información....</div>
+            </div>
+            <div class="mat-table__bottom">
+              <!-- <mat-spinner [diameter]="20" *ngIf="loading"></mat-spinner> -->
+              <mat-paginator [pageSizeOptions]="pageSizeOptions"></mat-paginator>
+            </div>            
+          </div>
+
+        </div>
+    </div>
+</div>
+
+

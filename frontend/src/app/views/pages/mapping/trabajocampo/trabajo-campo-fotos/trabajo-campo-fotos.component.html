@@ -1,0 +1,18 @@
+<div class="card-header">
+    Galeria de fotos: {{registro.layerName + ' | ' + registro.codigo}}
+</div>
+<div class="card-body">
+    <div style="max-height: 240px;">
+        <ng-container *ngFor="let row of listaFotos; let pos = index">
+            <div *ngIf="pos == 0 || (pos % 3) == 0" class="row" style="max-width: 625px; margin-bottom: 10px;">
+                <ng-container *ngFor="let item of listaFotos; let i = index">
+                    <div *ngIf="i >= pos && i < (pos + 3)" class="col">
+                        <div class="card" style="width: 10rem;">
+                            <a href="{{urlImages+item}}" target="_blank" rel="noopener noreferrer"><img src="{{urlImages+item}}" class="card-img-top" alt="..."></a>
+                        </div>
+                    </div>
+                </ng-container>
+            </div>
+        </ng-container>
+    </div>
+</div>

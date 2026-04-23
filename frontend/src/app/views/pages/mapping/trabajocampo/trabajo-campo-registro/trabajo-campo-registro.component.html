@@ -1,0 +1,49 @@
+<div class="card-header">
+    Registro de trabajo en campo
+</div>
+<div class="card-body">
+    <div *ngIf="flagError" class="alert alert-warning" role="alert">
+    {{messageError}}
+    </div>
+    <form  [formGroup]="formGroup">
+        <div class="row">
+            <mat-form-field class="mat-form-field-fluid">
+                <mat-select placeholder="Tipo trabajo" formControlName="tipoTrabajoID">
+                    <mat-option *ngFor="let item of listaTipoTrabajos" [value]="item.codigo">{{item.descripcion}}</mat-option>
+                </mat-select>
+                <mat-error>Debe seleccionar un tipo</mat-error>
+            </mat-form-field>
+        </div>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="mat-form-field-fluid">
+                    <input matInput type="date" placeholder="Fecha" formControlName="fecha" />
+                    <mat-error>Debe ingresar la fecha</mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col">
+                <mat-form-field class="mat-form-field-fluid">
+                    <input matInput type="time" placeholder="Hora" formControlName="hora" />
+                    <mat-error>Debe ingresar la hora</mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row">
+            <mat-form-field class="mat-form-field-fluid">
+                <input matInput type="text" placeholder="Descripción" formControlName="descripcion" />
+                <mat-error>Debe ingresar alguna descripcion</mat-error>
+            </mat-form-field>
+        </div>
+        <div class="row">
+            <div class="col">
+                <input  formControlName="file" id="file"  type="file"  multiple class="form-control" (change)="onFileChange($event)">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <br>
+                <button [disabled]="formGroup.invalid" mat-raised-button type="button" class="btn btn-primary btn-sm" color="primary" (click)="enviar()">GRABAR</button>
+            </div>
+        </div>
+    </form>
+</div>

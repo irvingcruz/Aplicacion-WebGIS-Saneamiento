@@ -20,11 +20,8 @@
 /backend/yarn-error.log
 /backend/.env
 
-#bd
-/backend/prisma
-
 # fotos
-/backend/uploads
+/backend/public/uploads
 
 # publish
 /backend/dist
